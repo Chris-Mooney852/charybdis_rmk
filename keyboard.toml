@@ -79,8 +79,12 @@ col_pins = ["P0_02", "P0_29", "P0_09", "P1_00", "P0_11", "P1_04"]
 # ---------------------------------------------------------------------------
 # Behaviors
 # ---------------------------------------------------------------------------
+# Layer-tap / mod-tap keys (thumbs, Q, X, ., /): 200ms like ZMK. permissive_hold buffers keys
+# pressed during the hold and switches layer as soon as another key is tapped, instead of sending
+# that key on the base layer when it's pressed inside the 200ms.
 [behavior.morse]
 hold_timeout = "200ms"
+permissive_hold = true
 
 [behavior.morse.profiles]
 # Home row mods: same-hand key = tap. An opposite-hand key waits in a buffer: hold if it's
@@ -90,9 +94,8 @@ HRM = { unilateral_tap = true, permissive_hold = true, hold_timeout = "190ms", q
 [behavior.combo]
 timeout = "50ms"
 combos = [
-  { actions = ["V", "K"], output = "TO(5)", layer = 0 },
-  { actions = ["WM(LeftBracket, LShift)", "Kc4"], output = "CapsWordToggle", layer = 1 },
-  { actions = ["LT(4, X)", "M", "C"], output = "MouseBtn3" },
+  { actions = ["V", "K"], output = "TO(6)", layer = 0 },
+  { actions = ["LT(5, X)", "M", "C"], output = "MouseBtn3" },
   { actions = ["Delete", "MT(N, LCtrl, HRM)"], output = "CapsLock" },
 ]
 
@@ -111,8 +114,20 @@ Grave            Kc1                 Kc2                Kc3                  Kc4
 Tab              B                   L                  D                    W                  Z        Minus     F                  O                    U                  J                    Semicolon
 Delete           MT(N, LCtrl, HRM)   MT(R, LAlt, HRM)   MT(T, LShift, HRM)   MT(S, LGui, HRM)   G        Y         MT(H, RGui, HRM)   MT(A, RShift, HRM)   MT(E, RAlt, HRM)   MT(I, RCtrl, HRM)    Quote
 MT(WM(Kc9, LShift), LGui)  LT(scroll, Q)  LT(sniper, X)  M             C                  V        K         P                  Comma                LT(sniper, Dot)    LT(scroll, Slash)    MT(WM(Kc0, LShift), RGui)
-                                                        Tab                  LT(numbers, Escape) LT(nav, Space)    @hyper3   LT(nav, Backspace)
+                                                        CapsWordToggle       LT(numbers, Escape) LT(nav, Space)    @hyper3   LT(nav, Backspace)
                                                                              MouseBtn2          MouseBtn1           Enter
+"""
+
+# Plain QWERTY, no home row mods or tap-hold delays. Enter/leave via FN + 2 / FN + 1.
+[[keymap.layer]]
+name = "game"
+keys = """
+Grave   Kc1  Kc2  Kc3  Kc4  Kc5      Kc6  Kc7  Kc8    Kc9  Kc0        LT(fn, Backspace)
+Tab     Q    W    E    R    T        Y    U    I      O    P          Minus
+LShift  A    S    D    F    G        H    J    K      L    Semicolon  Quote
+LCtrl   Z    X    C    V    B        N    M    Comma  Dot  Slash      RShift
+                  Escape    LAlt     Space     _      _
+                            _        _         _
 """
 
 [[keymap.layer]]
@@ -161,11 +176,12 @@ _  _  _  _  _  _  _  _  _  _  _  _
             _  _  _
 """
 
+# Top row: 1 = base layer, 2 = game layer.
 # Bluetooth: User0-4 select profile 0-4 (hold 5s to re-pair), User7 clears the current profile.
 [[keymap.layer]]
 name = "fn"
 keys = """
-_      _      _      _      _      _        _  _  _  _  _  _
+_      TO(base)  TO(game)  _      _      _        _  _  _  _  _  _
 _      _      _      _      _      _        _  _  _  _  _  _
 User7  User0  User1  User2  User3  User4    _  _  _  _  _  _
 _      _      _      _      _      _        _  _  _  _  _  _

@@ -1,12 +1,12 @@
 //! Switches the trackball mode with the active layer:
-//! layer 3 = scroll, layer 4 = sniper, everything else = cursor.
+//! layer 4 = scroll, layer 5 = sniper (indexes as in keyboard.toml), everything else = cursor.
 
 use rmk::event::{LayerChangeEvent, PointingProcessorEvent, publish_event};
 use rmk::input_device::pointing::{CursorConfig, PointingMode, ScrollConfig, SniperConfig};
 use rmk::macros::processor;
 
-const SCROLL_LAYER: u8 = 3;
-const SNIPER_LAYER: u8 = 4;
+const SCROLL_LAYER: u8 = 4;
+const SNIPER_LAYER: u8 = 5;
 
 #[processor(subscribe = [LayerChangeEvent])]
 pub struct PointingModes;

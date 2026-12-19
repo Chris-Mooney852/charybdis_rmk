@@ -10,6 +10,8 @@ The base layer is [Graphite](https://github.com/rdavison/graphite-layout) with a
 - Home row mods (Ctrl / Alt / Shift / Gui, mirrored on both hands).
 - Layers for numbers & symbols, navigation & media, Bluetooth, plus two trackball layers:
   hold `Q` or `/` to scroll with the ball, hold `X` or `.` for slow, precise movement.
+- Caps Word on the left thumb.
+- A plain QWERTY game layer: hold the top-right key (FN) and press `2` to switch to it, `1` to go back.
 
 ![keymap](keymap-drawer/charybdis.svg)
 
