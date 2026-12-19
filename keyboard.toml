@@ -83,8 +83,9 @@ col_pins = ["P0_02", "P0_29", "P0_09", "P1_00", "P0_11", "P1_04"]
 hold_timeout = "200ms"
 
 [behavior.morse.profiles]
-# Home row mods: same-hand key = tap, otherwise hold after 190ms.
-HRM = { unilateral_tap = true, hold_timeout = "190ms", quick_tap_timeout = "175ms" }
+# Home row mods: same-hand key = tap. An opposite-hand key waits in a buffer: hold if it's
+# pressed AND released while the mod is held (or after 190ms), otherwise tap (order kept).
+HRM = { unilateral_tap = true, permissive_hold = true, hold_timeout = "190ms", quick_tap_timeout = "175ms" }
 
 [behavior.combo]
 timeout = "50ms"
