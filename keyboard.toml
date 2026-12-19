@@ -1,0 +1,173 @@
+[keyboard]
+name = "Charybdis"
+product_name = "Charybdis"
+manufacturer = "RMK"
+vendor_id = 0x4c4b
+product_id = 0x4643
+board = "nice!nano_v2"
+
+[host]
+vial_enabled = true
+# Hold ` and 1 (top-left two keys) to unlock Vial's secure features.
+unlock_keys = [[0, 0], [0, 1]]
+
+[rmk]
+ble_profiles_num = 5
+
+[ble]
+enabled = true
+default_tx_power = 8
+
+# ---------------------------------------------------------------------------
+# Matrix: 5 rows x 12 cols. Left half = cols 0-5, right half = cols 6-11.
+# Row 4 is the thumb row: left (4,1)-(4,5), right (4,6)-(4,8).
+# L/R/* marks the hand for home-row-mod unilateral tap (* = thumbs).
+# ---------------------------------------------------------------------------
+[layout]
+rows = 5
+cols = 12
+map = """
+(0,0,L) (0,1,L) (0,2,L) (0,3,L) (0,4,L) (0,5,L)    (0,6,R) (0,7,R) (0,8,R) (0,9,R) (0,10,R) (0,11,R)
+(1,0,L) (1,1,L) (1,2,L) (1,3,L) (1,4,L) (1,5,L)    (1,6,R) (1,7,R) (1,8,R) (1,9,R) (1,10,R) (1,11,R)
+(2,0,L) (2,1,L) (2,2,L) (2,3,L) (2,4,L) (2,5,L)    (2,6,R) (2,7,R) (2,8,R) (2,9,R) (2,10,R) (2,11,R)
+(3,0,L) (3,1,L) (3,2,L) (3,3,L) (3,4,L) (3,5,L)    (3,6,R) (3,7,R) (3,8,R) (3,9,R) (3,10,R) (3,11,R)
+                        (4,1,*) (4,2,*) (4,3,*)    (4,7,*) (4,8,*)
+                                (4,4,*) (4,5,*)    (4,6,*)
+"""
+
+# ---------------------------------------------------------------------------
+# Split: right half is central (USB/BLE host + trackball), left is peripheral.
+# Pins are nice!nano pins (pro_micro D21 = P0_31, etc.). Diodes are row2col.
+# ---------------------------------------------------------------------------
+[split]
+connection = "ble"
+
+[split.central]
+rows = 5
+cols = 6
+row_offset = 0
+col_offset = 6
+
+[split.central.matrix]
+matrix_type = "normal"
+row2col = true
+row_pins = ["P0_31", "P1_15", "P0_24", "P0_22", "P1_06"]
+col_pins = ["P1_04", "P0_11", "P1_00", "P0_09", "P0_29", "P0_02"]
+
+[[split.central.input_device.pmw3610]]
+name = "trackball"
+spi = { instance = "bitbang0", sck = "P0_08", mosi = "P0_17", miso = "P0_17", cs = "P0_20" }
+motion = "P0_06"
+cpi = 600
+smart_mode = true
+swap_xy = true
+invert_x = true
+invert_y = true
+
+[[split.peripheral]]
+rows = 5
+cols = 6
+row_offset = 0
+col_offset = 0
+
+[split.peripheral.matrix]
+matrix_type = "normal"
+row2col = true
+row_pins = ["P0_31", "P1_15", "P0_24", "P0_22", "P1_06"]
+col_pins = ["P0_02", "P0_29", "P0_09", "P1_00", "P0_11", "P1_04"]
+
+# ---------------------------------------------------------------------------
+# Behaviors
+# ---------------------------------------------------------------------------
+[behavior.morse]
+hold_timeout = "200ms"
+
+[behavior.morse.profiles]
+# Home row mods: same-hand key = tap, otherwise hold after 190ms.
+HRM = { unilateral_tap = true, hold_timeout = "190ms", quick_tap_timeout = "175ms" }
+
+[behavior.combo]
+timeout = "50ms"
+combos = [
+  { actions = ["V", "K"], output = "TO(5)", layer = 0 },
+  { actions = ["WM(LeftBracket, LShift)", "Kc4"], output = "CapsWordToggle", layer = 1 },
+  { actions = ["LT(4, X)", "M", "C"], output = "MouseBtn3" },
+  { actions = ["Delete", "MT(N, LCtrl, HRM)"], output = "CapsLock" },
+]
+
+# ---------------------------------------------------------------------------
+# Keymap
+# ---------------------------------------------------------------------------
+[aliases]
+hyper3 = "MOD(LGui | LShift | LAlt)"
+prev_tab = "WM(LeftBracket, LGui | LShift)"
+next_tab = "WM(RightBracket, LGui | LShift)"
+
+[[keymap.layer]]
+name = "base"
+keys = """
+Grave            Kc1                 Kc2                Kc3                  Kc4                Kc5      Kc6       Kc7                Kc8                  Kc9                Kc0                  LT(fn, Backspace)
+Tab              B                   L                  D                    W                  Z        Minus     F                  O                    U                  J                    Semicolon
+Delete           MT(N, LCtrl, HRM)   MT(R, LAlt, HRM)   MT(T, LShift, HRM)   MT(S, LGui, HRM)   G        Y         MT(H, RGui, HRM)   MT(A, RShift, HRM)   MT(E, RAlt, HRM)   MT(I, RCtrl, HRM)    Quote
+MT(WM(Kc9, LShift), LGui)  LT(scroll, Q)  LT(sniper, X)  M             C                  V        K         P                  Comma                LT(sniper, Dot)    LT(scroll, Slash)    MT(WM(Kc0, LShift), RGui)
+                                                        Tab                  LT(numbers, Escape) LT(nav, Space)    @hyper3   LT(nav, Backspace)
+                                                                             MouseBtn2          MouseBtn1           Enter
+"""
+
+[[keymap.layer]]
+name = "numbers"
+keys = """
+_  _                 _                 _                  _                          _                         _                  _    _    _    _                           _
+_  WM(Kc1, LShift)   WM(Kc2, LShift)   WM(Kc3, LShift)    WM(Kc4, LShift)            WM(Kc5, LShift)           Minus              Kc7  Kc8  Kc9  _                           _
+_  WM(Kc6, LShift)   WM(Kc7, LShift)   WM(Kc8, LShift)    WM(LeftBracket, LShift)    LeftBracket               WM(Equal, LShift)  Kc4  Kc5  Kc6  WM(RightBracket, LShift)    RightBracket
+_  _                 _                 Backslash          WM(Backslash, LShift)      _                         Equal              Kc1  Kc2  Kc3  Dot                         _
+                                       _                  Backspace                  _                         _                  Kc0
+                                                          _                          _                         _
+"""
+
+[[keymap.layer]]
+name = "nav"
+keys = """
+_  _  _  _  _             _               _     _          _          _      _  _
+_  _  _  _  AudioVolUp    MediaPrevTrack  _     @prev_tab  @next_tab  _      _  _
+_  _  _  _  AudioMute     MediaPlayPause  Left  Down       Up         Right  _  _
+_  _  _  _  AudioVolDown  MediaNextTrack  Home  PageDown   PageUp     End    _  _
+            _             _               _     _          _
+                          _               _     _
+"""
+
+# Trackball scrolls while this layer is active (see src/pointing.rs).
+[[keymap.layer]]
+name = "scroll"
+keys = """
+_  _  _       _  _       _  _  _       _  _       _  _
+_  _  _       _  _       _  _  _       _  _       _  _
+_  _  _       _  LShift  _  _  RShift  _  _       _  _
+_  _  LShift  _  _       _  _  _       _  RShift  _  _
+              _  _       _  _  _
+                 _       _  _
+"""
+
+# Trackball moves slower while this layer is active (see src/pointing.rs).
+[[keymap.layer]]
+name = "sniper"
+keys = """
+_  _  _  _  _  _  _  _  _  _  _  _
+_  _  _  _  _  _  _  _  _  _  _  _
+_  _  _  _  _  _  _  _  _  _  _  _
+_  _  _  _  _  _  _  _  _  _  _  _
+         _  _  _  _  _
+            _  _  _
+"""
+
+# Bluetooth: User0-4 select profile 0-4 (hold 5s to re-pair), User7 clears the current profile.
+[[keymap.layer]]
+name = "fn"
+keys = """
+_      _      _      _      _      _        _  _  _  _  _  _
+_      _      _      _      _      _        _  _  _  _  _  _
+User7  User0  User1  User2  User3  User4    _  _  _  _  _  _
+_      _      _      _      _      _        _  _  _  _  _  _
+                     _      _      _        _  _
+                            _      _        _
+"""

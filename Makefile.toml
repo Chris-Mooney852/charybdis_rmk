@@ -1,0 +1,16 @@
+# `cargo make uf2` -> charybdis-central.uf2 (right) + charybdis-peripheral.uf2 (left)
+
+[tasks.hex]
+install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = ["objcopy", "--help"] }
+script = '''
+cargo objcopy --release --bin central -- -O ihex charybdis-central.hex
+cargo objcopy --release --bin peripheral -- -O ihex charybdis-peripheral.hex
+'''
+
+[tasks.uf2]
+install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = ["hex-to-uf2", "--help"] }
+script = '''
+cargo hex-to-uf2 --input-path charybdis-central.hex --output-path charybdis-central.uf2 --family nrf52840
+cargo hex-to-uf2 --input-path charybdis-peripheral.hex --output-path charybdis-peripheral.uf2 --family nrf52840
+'''
+dependencies = ["hex"]
