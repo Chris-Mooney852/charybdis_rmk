@@ -1,0 +1,32 @@
+name: Draw keymap
+
+on:
+  push:
+    branches: [main]
+    paths: [keyboard.toml, vial.json, scripts/draw_keymap.py, .github/workflows/draw.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install keymap-drawer
+        run: pip install keymap-drawer
+
+      - name: Draw
+        run: python3 scripts/draw_keymap.py
+
+      - name: Commit updated image
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          file_pattern: keymap-drawer/charybdis.svg
+          commit_message: "Update keymap image"
